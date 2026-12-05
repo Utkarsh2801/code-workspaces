@@ -87,11 +87,16 @@ isolation, access control, storage, and operational safeguards.
 
 ## KillerCoda scenario
 
-A free, terminal-only KillerCoda scenario is included at
+A free KillerCoda scenario is included at
 [`killercoda/docker-workspaces/`](killercoda/docker-workspaces/). It uses the
 `kubernetes-kubeadm-1node` backend, local-path storage, and a GitHub Container
 Registry image. The scenario does not require Docker, Pomerium, Dex,
 cert-manager, or a paid KillerCoda membership.
+
+The scenario opens code-server using a temporary KillerCoda traffic link and
+`kubectl port-forward`. Neither the editor nor the link is password-protected;
+use only disposable, non-sensitive data. The environment and its storage are
+deleted when the session ends.
 
 The image is published by `.github/workflows/publish-image.yml` to
 `ghcr.io/utkarsh2801/docker-workspaces:latest` on pushes to `main`. Make the

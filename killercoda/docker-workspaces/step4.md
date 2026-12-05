@@ -1,17 +1,24 @@
-Inspect the resources that the operator reconciled:
+The operator created a Pod and a PVC for the editor:
 
 ```bash
 kubectl -n default get pod ide -o wide
 kubectl -n default get pvc ide
 kubectl -n default get svc/ide endpoints/ide
-kubectl -n default logs pod/ide -c workspace
 ```
 
-Delete the workspace to exercise Kubernetes garbage-collection behavior:
+**The editor has no authentication. Anyone with the traffic link can access
+your workspace. Do not use passwords, tokens, private code, or sensitive data.**
+
+Start port forwarding in the terminal and leave it running:
 
 ```bash
-kubectl delete workspace ide
-kubectl get pod,pvc -n default
+kubectl -n default port-forward --address 0.0.0.0 pod/ide 8080:8080
 ```
 
-Because `storagePolicy` is `Delete`, deleting the `Workspace` removes the Pod and PVC when ownership cleanup completes. If they still appear, wait a moment before checking again.
+Once you see `Forwarding from 0.0.0.0:8080`, [open the code-server editor]({{TRAFFIC_HOST1_8080}}).
+Alternatively, use the terminal's traffic/port menu and select port 8080.
+In the editor, open the `/workspace` folder to use the PVC-backed storage.
+
+Keep the terminal command running while using the editor; press Ctrl+C to stop
+access when finished. The workspace remains until the session ends or you
+delete it. All data is lost when the KillerCoda environment is deleted.

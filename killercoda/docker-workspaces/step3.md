@@ -1,4 +1,4 @@
-Create a second workspace or inspect the sample workspace created during setup:
+Inspect the sample workspace created during setup:
 
 ```bash
 kubectl get workspace -A

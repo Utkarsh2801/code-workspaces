@@ -1,6 +1,6 @@
 {
-  "title": "Docker Workspaces on Kubernetes",
-  "description": "Deploy a Kubernetes operator that creates browser workspace Pods and persistent volumes.",
+  "title": "Code Workspaces on Kubernetes",
+  "description": "Explore a Kubernetes workspace Pod and open its editor in your browser.",
   "details": {
     "intro": {
       "text": "intro.md",
@@ -18,12 +18,12 @@
         "verify": "step2/verify.sh"
       },
       {
-        "title": "Create a workspace",
+        "title": "Inspect the workspace",
         "text": "step3.md",
         "verify": "step3/verify.sh"
       },
       {
-        "title": "Explore Kubernetes resources",
+        "title": "Open the editor",
         "text": "step4.md",
         "verify": "step4/verify.sh"
       }
