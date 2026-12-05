@@ -17,6 +17,8 @@ import (
 const (
 	workspaceContainerName  = "workspace"
 	workspaceMountPath      = "/workspace"
+	workspaceNodeMountPath  = "/usr/local/bin/node"
+	workspaceNodeSubPath    = "tools/node/bin/node"
 	workspaceVolumeName     = "workspace-data"
 	workspaceSpecAnnotation = "workspaces.example.com/spec-hash"
 	defaultStorageSize      = "1Gi"
@@ -153,7 +155,10 @@ func (p *KubernetesProvider) Create(ctx context.Context, req CreateRequest) (*In
 					Limits:   corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("1"), corev1.ResourceMemory: resource.MustParse("1Gi")},
 				},
 				Ports:        []corev1.ContainerPort{{Name: "http", ContainerPort: int32(req.Port), Protocol: corev1.ProtocolTCP}},
-				VolumeMounts: []corev1.VolumeMount{{Name: workspaceVolumeName, MountPath: workspaceMountPath}},
+				VolumeMounts: []corev1.VolumeMount{
+					{Name: workspaceVolumeName, MountPath: workspaceMountPath},
+					{Name: workspaceVolumeName, MountPath: workspaceNodeMountPath, SubPath: workspaceNodeSubPath, ReadOnly: true},
+				},
 			}},
 			Volumes: []corev1.Volume{{
 				Name:         workspaceVolumeName,
@@ -170,7 +175,7 @@ func (p *KubernetesProvider) Create(ctx context.Context, req CreateRequest) (*In
 
 func workspaceSpecHash(req CreateRequest) string {
 	args := fmt.Sprintf("%v", req.Args)
-	hash := sha256.Sum256(fmt.Appendf(nil, "%s|%d|%s|%s|%t", req.Image, req.Port, args, req.StorageSize, req.RetainStorage))
+	hash := sha256.Sum256(fmt.Appendf(nil, "%s|%d|%s|%s|%t|%s", req.Image, req.Port, args, req.StorageSize, req.RetainStorage, workspaceNodeMountPath))
 	return fmt.Sprintf("%x", hash[:])
 }
 

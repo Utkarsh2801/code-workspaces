@@ -79,8 +79,12 @@ func TestKubernetesProviderCreateGetAndDelete(t *testing.T) {
 	if len(pod.Spec.InitContainers) != 1 || pod.Spec.InitContainers[0].Name != setupContainerName {
 		t.Errorf("Pod init containers = %+v, want %s", pod.Spec.InitContainers, setupContainerName)
 	}
-	if len(container.VolumeMounts) != 1 || container.VolumeMounts[0].MountPath != workspaceMountPath {
-		t.Errorf("Pod volume mounts = %+v, want %s mount", container.VolumeMounts, workspaceMountPath)
+	if len(container.VolumeMounts) != 2 || container.VolumeMounts[0].MountPath != workspaceMountPath {
+		t.Fatalf("Pod volume mounts = %+v, want workspace and Node mounts", container.VolumeMounts)
+	}
+	nodeMount := container.VolumeMounts[1]
+	if nodeMount.MountPath != workspaceNodeMountPath || nodeMount.SubPath != workspaceNodeSubPath || !nodeMount.ReadOnly {
+		t.Errorf("Node volume mount = %+v, want read-only %s from %s", nodeMount, workspaceNodeMountPath, workspaceNodeSubPath)
 	}
 
 	var pvc corev1.PersistentVolumeClaim

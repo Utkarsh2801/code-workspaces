@@ -83,9 +83,10 @@ The dashboard route has an example allowlist in
 match the local Dex accounts that should be allowed to create workspaces.
 Workspace routes are generated with an owner policy.
 
-The optional CoreDNS example rewrites these local hostnames to the Pomerium
-Service for in-cluster clients. It changes cluster-wide DNS behavior; inspect
-it before applying, and skip it unless Pods need that resolution:
+Pomerium uses Dex's public issuer URL for OIDC discovery. Apply the CoreDNS
+rewrite so Pomerium resolves that hostname to its in-cluster Service instead
+of the host loopback address. This changes cluster-wide DNS behavior, so keep
+it limited to this local development cluster:
 
 ```sh
 kubectl apply -f config/local-dev/auth/coredns.yaml
