@@ -15,14 +15,20 @@ machine, not the public internet.
 ## Create the cluster
 
 ```sh
-kind create cluster --name docker-workspaces --config config/local-dev/kind.yaml
-kubectl config use-context kind-docker-workspaces
+kind create cluster --name workspaces --config config/local-dev/kind.yaml
+kubectl config use-context kind-workspaces
 ```
 
 The Kind configuration maps ports 80 and 443 to the host. The controller uses
 Kubernetes Pods and PVCs rather than a mounted Docker socket.
 
 ## Configure local authentication and routing
+
+Create the operator namespace before applying the dashboard route:
+
+```sh
+kubectl create namespace code-workspace-system --dry-run=client -o yaml | kubectl apply -f -
+```
 
 Install the Pomerium ingress controller and its CRDs by applying the local
 Kustomize configuration:
@@ -95,15 +101,18 @@ rollout:
 bash scripts/redeploy.sh
 ```
 
-The script defaults to the `docker-workspaces` Kind cluster. Set
+The script defaults to the `workspaces` Kind cluster. Set
 `CLUSTER=<kind-cluster-name>` if using another cluster.
+It creates the `code-workspaces` namespace for dashboard-created workspaces.
+Changing namespaces does not move existing Workspaces or PVCs; migrate their
+data before switching an existing deployment to this configuration.
 
 Create a sample Workspace and check its status:
 
 ```sh
 kubectl apply -f config/samples/ide.yaml
-kubectl get ws -w
-kubectl get ws ide -o jsonpath='{.status.url}{"\n"}'
+kubectl get ws -n code-workspaces -w
+kubectl get ws ide -n code-workspaces -o jsonpath='{.status.url}{"\n"}'
 ```
 
 The sample URL is `https://ide.localhost.pomerium.io`. Open
@@ -119,7 +128,7 @@ make test-e2e
 ```
 
 The e2e target creates and deletes a dedicated Kind cluster named
-`docker-workspace-test-e2e`. Do not use a cluster containing workloads or data
+`workspace-test-e2e`. Do not use a cluster containing workloads or data
 you need to keep.
 
 ## Troubleshooting
@@ -139,9 +148,9 @@ make install
 Check its status and the manager logs:
 
 ```sh
-kubectl get ws <name> -o yaml
-kubectl logs -n docker-workspace-system deployment/docker-workspace-controller-manager
-kubectl get pod,pvc,service,ingress -n default
+kubectl get ws <name> -n code-workspaces -o yaml
+kubectl logs -n code-workspace-system deployment/code-workspace-controller-manager
+kubectl get pod,pvc,service,ingress -n code-workspaces
 ```
 
 Verify that the requested image can be pulled and that the Workspace Pod and
@@ -157,7 +166,7 @@ logs:
 ```sh
 kubectl get ingress -A
 kubectl get svc,endpoints -n <namespace> <name>
-kubectl get ws <name> -o jsonpath='{.status.phase}{" "}{.status.ip}{" "}{.status.url}{"\n"}'
+kubectl get ws <name> -n code-workspaces -o jsonpath='{.status.phase}{" "}{.status.ip}{" "}{.status.url}{"\n"}'
 kubectl logs -n pomerium deployment/pomerium
 ```
 
@@ -170,7 +179,7 @@ Verify Dex is healthy, the dashboard allowlist includes the signed-in email,
 and Pomerium forwards the email identity header:
 
 ```sh
-kubectl get ingress -n docker-workspace-system workspace-dashboard -o yaml
+kubectl get ingress -n code-workspace-system workspace-dashboard -o yaml
 kubectl logs -n dex deployment/dex
 kubectl logs -n pomerium deployment/pomerium
 ```

@@ -7,7 +7,7 @@ spec:
   podSelector:
     matchLabels:
       control-plane: controller-manager
-      app.kubernetes.io/name: docker-workspace
+      app.kubernetes.io/name: code-workspace
   policyTypes:
     - Ingress
   ingress:

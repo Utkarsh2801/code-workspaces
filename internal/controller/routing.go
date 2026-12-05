@@ -18,7 +18,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
 )
 
 const (

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/validation"

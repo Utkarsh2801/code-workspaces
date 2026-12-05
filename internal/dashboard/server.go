@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -21,7 +21,7 @@ import (
 
 const (
 	IdentityEmailHeader = "X-Pomerium-Claim-Email"
-	Namespace           = "default"
+	Namespace           = "code-workspaces"
 	DefaultImage        = "codercom/code-server"
 	Port                = ":8082"
 )

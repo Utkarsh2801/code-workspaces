@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: workspace-dashboard
-  namespace: docker-workspace-system
+  namespace: code-workspace-system
   annotations:
     ingress.pomerium.io/pass_identity_headers: "true"
     ingress.pomerium.io/policy: >-
@@ -17,6 +17,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: docker-workspace-dashboard
+                name: code-workspace-dashboard
                 port:
                   name: http

@@ -13,7 +13,7 @@ metadata:
   namespace: pomerium
 spec:
   isCA: true
-  commonName: docker-workspaces local CA
+  commonName: workspaces local CA
   secretName: local-ca
   duration: 8760h
   nameConstraints:

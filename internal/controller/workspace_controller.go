@@ -33,8 +33,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
-	"github.com/utkarsh2801/docker-workspaces/internal/compute"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
+	"github.com/utkarsh2801/code-workspaces/internal/compute"
 )
 
 const (

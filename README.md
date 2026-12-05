@@ -74,6 +74,30 @@ make test-e2e
 End-to-end tests create and delete their own Kind cluster. Run them only when
 that isolated cluster can safely be created on your machine.
 
+## Inspecting Kubernetes resources and the Helm chart
+
+[Headlamp](https://headlamp.dev/) can connect to the existing
+`kind-workspaces` kubeconfig context. Use its resource views and map to
+inspect workloads, custom resources, storage, and their relationships.
+Headlamp uses your Kubernetes permissions, including permission to modify or
+delete resources.
+
+The Helm chart in [`charts/chart`](charts/chart/) packages the operator and its
+Kubernetes resources. It does not install Dex, Pomerium, or cert-manager; see
+the local development guide for those prerequisites and routing configuration.
+The image defaults to the locally built `mini-workspaces:dev`.
+
+Render and inspect the chart without changing your cluster:
+
+```sh
+helm lint charts/chart
+helm template code-workspace charts/chart --namespace code-workspace-system
+```
+
+Do not install the chart over the existing Kustomize deployment without
+planning resource ownership and migration. Rendered chart output is not proof
+of a complete, publicly accessible deployment.
+
 ## Security and production considerations
 
 This project is intended for local development and learning. Workspace

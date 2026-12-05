@@ -1,4 +1,4 @@
-module github.com/utkarsh2801/docker-workspaces
+module github.com/utkarsh2801/code-workspaces
 
 go 1.26.0
 

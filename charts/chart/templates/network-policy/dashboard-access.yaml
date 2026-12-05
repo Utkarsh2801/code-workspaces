@@ -1,0 +1,29 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "code-workspace.resourceName" (dict "suffix" "dashboard-access" "context" $) }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  ingress:
+  - ports:
+    - port: 8081
+      protocol: TCP
+    - port: 8443
+      protocol: TCP
+    - port: 9443
+      protocol: TCP
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: pomerium
+    ports:
+    - port: 8082
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "code-workspace.name" . }}
+      control-plane: controller-manager
+  policyTypes:
+  - Ingress
+{{- end }}

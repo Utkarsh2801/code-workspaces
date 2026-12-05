@@ -3,7 +3,7 @@ package controller
 import (
 	"context"
 
-	"github.com/utkarsh2801/docker-workspaces/internal/compute"
+	"github.com/utkarsh2801/code-workspaces/internal/compute"
 )
 
 type FakeProvider struct {

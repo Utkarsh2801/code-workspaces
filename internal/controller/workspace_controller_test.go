@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
-	"github.com/utkarsh2801/docker-workspaces/internal/compute"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
+	"github.com/utkarsh2801/code-workspaces/internal/compute"
 	corev1 "k8s.io/api/core/v1"
 	discoveryv1 "k8s.io/api/discovery/v1"
 	networkingv1 "k8s.io/api/networking/v1"

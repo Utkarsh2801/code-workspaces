@@ -1,4 +1,4 @@
-# docker-workspace - AI Agent Guide
+# workspaces - AI Agent Guide
 
 ## Project Structure
 

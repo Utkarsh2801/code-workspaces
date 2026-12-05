@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #rebuilds the operator image and redeploys it to the cluster
 set -euo pipefail
-cluster="${CLUSTER:-docker-workspaces}"
+cluster="${CLUSTER:-workspaces}"
 context="kind-$cluster"
 
 if ! kind get clusters | grep -Fxq "$cluster"; then
@@ -15,5 +15,5 @@ kind load docker-image mini-workspaces:dev --name "$cluster"
 make deploy IMG=mini-workspaces:dev
 
 #same tags as last time, so the deployment looks unchanged. Force new pods.
-kubectl -n docker-workspace-system rollout restart deploy/docker-workspace-controller-manager
-kubectl -n docker-workspace-system rollout status deploy/docker-workspace-controller-manager --timeout=120s
+kubectl -n code-workspace-system rollout restart deploy/code-workspace-controller-manager
+kubectl -n code-workspace-system rollout status deploy/code-workspace-controller-manager --timeout=120s

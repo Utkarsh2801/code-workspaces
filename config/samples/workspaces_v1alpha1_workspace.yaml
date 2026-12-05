@@ -2,6 +2,7 @@ apiVersion: workspaces.example.com/v1alpha1
 kind: Workspace
 metadata:
   name: alice
+  namespace: code-workspaces
 spec:
   owner: alice@example.com
   image: traefik/whoami

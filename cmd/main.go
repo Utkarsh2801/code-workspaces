@@ -35,11 +35,11 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
-	"github.com/utkarsh2801/docker-workspaces/internal/compute"
-	"github.com/utkarsh2801/docker-workspaces/internal/controller"
-	"github.com/utkarsh2801/docker-workspaces/internal/dashboard"
-	webhookv1alpha1 "github.com/utkarsh2801/docker-workspaces/internal/webhook/v1alpha1"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
+	"github.com/utkarsh2801/code-workspaces/internal/compute"
+	"github.com/utkarsh2801/code-workspaces/internal/controller"
+	"github.com/utkarsh2801/code-workspaces/internal/dashboard"
+	webhookv1alpha1 "github.com/utkarsh2801/code-workspaces/internal/webhook/v1alpha1"
 	// +kubebuilder:scaffold:imports
 )
 

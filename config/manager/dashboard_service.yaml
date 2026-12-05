@@ -5,7 +5,7 @@ metadata:
   namespace: system
   labels:
     control-plane: controller-manager
-    app.kubernetes.io/name: docker-workspace
+    app.kubernetes.io/name: code-workspace
     app.kubernetes.io/managed-by: kustomize
 spec:
   type: ClusterIP
@@ -16,4 +16,4 @@ spec:
       targetPort: dashboard
   selector:
     control-plane: controller-manager
-    app.kubernetes.io/name: docker-workspace
+    app.kubernetes.io/name: code-workspace

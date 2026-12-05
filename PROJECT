@@ -6,8 +6,12 @@ cliVersion: 4.16.0
 domain: example.com
 layout:
 - go.kubebuilder.io/v4
-projectName: docker-workspace
-repo: github.com/utkarsh2801/docker-workspaces
+plugins:
+  helm.kubebuilder.io/v2-alpha:
+    manifests: /Users/ut/.copilot/session-state/44956158-2b83-4a7e-bae7-ce1234994e27/files/helm-source.yaml
+    output: charts
+projectName: code-workspaces
+repo: github.com/utkarsh2801/code-workspaces
 resources:
 - api:
     crdVersion: v1
@@ -16,7 +20,7 @@ resources:
   domain: example.com
   group: workspaces
   kind: Workspace
-  path: github.com/utkarsh2801/docker-workspaces/api/v1alpha1
+  path: github.com/utkarsh2801/code-workspaces/api/v1alpha1
   version: v1alpha1
   webhooks:
     defaulting: true

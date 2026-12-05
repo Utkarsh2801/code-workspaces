@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"testing"
 
-	workspacesv1alpha1 "github.com/utkarsh2801/docker-workspaces/api/v1alpha1"
+	workspacesv1alpha1 "github.com/utkarsh2801/code-workspaces/api/v1alpha1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -84,7 +84,7 @@ func TestWorkspaceAPIRequiresPomeriumIdentity(t *testing.T) {
 func TestListWorkspacesOnlyReturnsAuthenticatedOwner(t *testing.T) {
 	server, _ := newTestServer(t,
 		&workspacesv1alpha1.Workspace{
-			ObjectMeta: metav1.ObjectMeta{Name: testAliceWorkspace, Namespace: Namespace},
+			ObjectMeta: metav1.ObjectMeta{Name: testAliceWorkspace, Namespace: "code-workspaces"},
 			Spec:       workspacesv1alpha1.WorkspaceSpec{Owner: testAliceEmail},
 			Status:     workspacesv1alpha1.WorkspaceStatus{Phase: workspacesv1alpha1.PhaseRunning, URL: "https://alice-workspace.localhost.pomerium.io"},
 		},
@@ -93,7 +93,7 @@ func TestListWorkspacesOnlyReturnsAuthenticatedOwner(t *testing.T) {
 			Spec:       workspacesv1alpha1.WorkspaceSpec{Owner: "bob@example.com"},
 		},
 		&workspacesv1alpha1.Workspace{
-			ObjectMeta: metav1.ObjectMeta{Name: "other-namespace", Namespace: "other"},
+			ObjectMeta: metav1.ObjectMeta{Name: "other-namespace", Namespace: "default"},
 			Spec:       workspacesv1alpha1.WorkspaceSpec{Owner: testAliceEmail},
 		},
 	)
@@ -110,7 +110,7 @@ func TestListWorkspacesOnlyReturnsAuthenticatedOwner(t *testing.T) {
 		t.Fatalf("decode workspace list: %v", err)
 	}
 	if len(got) != 1 || got[0].Name != testAliceWorkspace || got[0].URL != "https://alice-workspace.localhost.pomerium.io" {
-		t.Errorf("workspace list = %+v, want only Alice's default-namespace Workspace", got)
+		t.Errorf("workspace list = %+v, want only Alice's code-workspaces Workspace", got)
 	}
 }
 
@@ -128,7 +128,7 @@ func TestCreateWorkspaceUsesAuthenticatedOwner(t *testing.T) {
 	}
 
 	var got workspacesv1alpha1.Workspace
-	if err := k8sClient.Get(context.Background(), client.ObjectKey{Name: "my-workspace", Namespace: Namespace}, &got); err != nil {
+	if err := k8sClient.Get(context.Background(), client.ObjectKey{Name: "my-workspace", Namespace: "code-workspaces"}, &got); err != nil {
 		t.Fatalf("get created Workspace: %v", err)
 	}
 	if got.Spec.Owner != testAliceEmail {

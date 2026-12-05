@@ -3,7 +3,7 @@ kind: Namespace
 metadata:
   labels:
     control-plane: controller-manager
-    app.kubernetes.io/name: docker-workspace
+    app.kubernetes.io/name: code-workspace
     app.kubernetes.io/managed-by: kustomize
   name: system
 ---
@@ -14,13 +14,13 @@ metadata:
   namespace: system
   labels:
     control-plane: controller-manager
-    app.kubernetes.io/name: docker-workspace
+    app.kubernetes.io/name: code-workspace
     app.kubernetes.io/managed-by: kustomize
 spec:
   selector:
     matchLabels:
       control-plane: controller-manager
-      app.kubernetes.io/name: docker-workspace
+      app.kubernetes.io/name: code-workspace
   replicas: 1
   template:
     metadata:
@@ -28,7 +28,7 @@ spec:
         kubectl.kubernetes.io/default-container: manager
       labels:
         control-plane: controller-manager
-        app.kubernetes.io/name: docker-workspace
+        app.kubernetes.io/name: code-workspace
     spec:
       # Optional node affinity can be configured when the supported architectures are known.
       # according to the platforms which are supported by your solution.
