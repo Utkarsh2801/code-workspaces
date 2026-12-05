@@ -85,6 +85,18 @@ Before deploying for multiple users, review the [security and production
 considerations](docs/security-and-production.md) and design suitable
 isolation, access control, storage, and operational safeguards.
 
+## KillerCoda scenario
+
+A free, terminal-only KillerCoda scenario is included at
+[`killercoda/docker-workspaces/`](killercoda/docker-workspaces/). It uses the
+`kubernetes-kubeadm-1node` backend, local-path storage, and a GitHub Container
+Registry image. The scenario does not require Docker, Pomerium, Dex,
+cert-manager, or a paid KillerCoda membership.
+
+The image is published by `.github/workflows/publish-image.yml` to
+`ghcr.io/utkarsh2801/docker-workspaces:latest` on pushes to `main`. Make the
+package public when needed for anonymous KillerCoda image pulls.
+
 ## Project layout
 
 - `api/` and `internal/`: Workspace API, Kubernetes provider, controller, dashboard, and webhook.

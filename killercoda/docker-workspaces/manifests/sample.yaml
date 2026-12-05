@@ -1,0 +1,12 @@
+apiVersion: workspaces.example.com/v1alpha1
+kind: Workspace
+metadata:
+  name: ide
+  namespace: default
+spec:
+  owner: alice@example.com
+  image: codercom/code-server:4.145.2
+  port: 8080
+  args: ["--bind-addr", "0.0.0.0:8080", "--auth", "none"]
+  storageSize: 1Gi
+  storagePolicy: Delete

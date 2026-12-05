@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: docker-workspace-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: docker-workspaces-controller-manager
+  namespace: docker-workspace-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: docker-workspaces-manager
+rules:
+- apiGroups: [""]
+  resources: ["endpoints", "persistentvolumeclaims", "pods", "services"]
+  verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+- apiGroups: ["discovery.k8s.io"]
+  resources: ["endpointslices"]
+  verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+- apiGroups: ["networking.k8s.io"]
+  resources: ["ingresses"]
+  verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+- apiGroups: ["workspaces.example.com"]
+  resources: ["workspaces"]
+  verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+- apiGroups: ["workspaces.example.com"]
+  resources: ["workspaces/finalizers"]
+  verbs: ["update"]
+- apiGroups: ["workspaces.example.com"]
+  resources: ["workspaces/status"]
+  verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: docker-workspaces-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: docker-workspaces-manager
+subjects:
+- kind: ServiceAccount
+  name: docker-workspaces-controller-manager
+  namespace: docker-workspace-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docker-workspaces-controller-manager
+  namespace: docker-workspace-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: docker-workspaces-controller-manager
+  template:
+    metadata:
+      labels:
+        app: docker-workspaces-controller-manager
+    spec:
+      serviceAccountName: docker-workspaces-controller-manager
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: manager
+        image: ghcr.io/utkarsh2801/docker-workspaces:latest
+        imagePullPolicy: Always
+        args:
+        - --leader-elect=false
+        - --metrics-bind-address=0
+        - --health-probe-bind-address=:8081
+        - --webhook-port=-1
+        ports:
+        - name: dashboard
+          containerPort: 8082
+        - name: health
+          containerPort: 8081
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8081
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docker-workspaces-dashboard
+  namespace: docker-workspace-system
+spec:
+  selector:
+    app: docker-workspaces-controller-manager
+  ports:
+  - name: http
+    port: 8082
+    targetPort: 8082
