@@ -75,6 +75,9 @@ spec:
         - --metrics-bind-address=0
         - --health-probe-bind-address=:8081
         - --webhook-port=-1
+        env:
+        - name: ENABLE_WEBHOOKS
+          value: "false"
         ports:
         - name: dashboard
           containerPort: 8082

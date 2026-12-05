@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e
-kubectl -n default get pod ide >/dev/null
-kubectl -n default get pvc ide >/dev/null
-kubectl -n default get svc ide >/dev/null
+remaining=$(kubectl -n default get workspace/ide pod/ide pvc/ide --ignore-not-found -o name)
+if [[ -n "$remaining" ]]; then
+  echo "Workspace, Pod, or PVC still exists: $remaining" >&2
+  exit 1
+fi
 echo "done"
