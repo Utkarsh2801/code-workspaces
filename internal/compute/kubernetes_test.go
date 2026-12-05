@@ -170,7 +170,7 @@ func TestKubernetesProviderInitSetupStates(t *testing.T) {
 		waiting    *corev1.ContainerStateWaiting
 		wantState  string
 	}{
-		{name: "completed", terminated: &corev1.ContainerStateTerminated{ExitCode: 0}, waiting: nil, wantState: "Running"},
+		{name: "completed", terminated: &corev1.ContainerStateTerminated{ExitCode: 0}, waiting: nil, wantState: StateRunning},
 		{name: "failed", terminated: &corev1.ContainerStateTerminated{ExitCode: 23}, waiting: nil, wantState: StateFailed},
 		{name: "crash loop", terminated: nil, waiting: &corev1.ContainerStateWaiting{Reason: "CrashLoopBackOff"}, wantState: StateFailed},
 		{name: "running", terminated: nil, waiting: nil, wantState: StateCreating},
@@ -194,7 +194,7 @@ func TestKubernetesProviderInitSetupStates(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Get() error: %v", err)
 			}
-			if tt.wantState == "Running" {
+			if tt.wantState == StateRunning {
 				pod.Status.Phase = corev1.PodRunning
 				if err := provider.client.Status().Update(context.Background(), pod); err != nil {
 					t.Fatalf("update Pod status: %v", err)
@@ -204,12 +204,8 @@ func TestKubernetesProviderInitSetupStates(t *testing.T) {
 					t.Fatalf("Get() after running: %v", err)
 				}
 			}
-			want := tt.wantState
-			if tt.wantState == "Running" {
-				want = StateRunning
-			}
-			if instance.State != want {
-				t.Errorf("Get() state = %q, want %q", instance.State, want)
+			if instance.State != tt.wantState {
+				t.Errorf("Get() state = %q, want %q", instance.State, tt.wantState)
 			}
 		})
 	}

@@ -17,6 +17,7 @@ import (
 const (
 	workspaceContainerName  = "workspace"
 	workspaceMountPath      = "/workspace"
+	workspaceVolumeName     = "workspace-data"
 	workspaceSpecAnnotation = "workspaces.example.com/spec-hash"
 	defaultStorageSize      = "1Gi"
 	setupContainerName      = "install-node"
@@ -129,7 +130,7 @@ func (p *KubernetesProvider) Create(ctx context.Context, req CreateRequest) (*In
 					RunAsNonRoot:             &runAsNonRoot,
 					RunAsUser:                &setupRunAsUser,
 				},
-				VolumeMounts: []corev1.VolumeMount{{Name: "workspace-data", MountPath: workspaceMountPath}},
+				VolumeMounts: []corev1.VolumeMount{{Name: workspaceVolumeName, MountPath: workspaceMountPath}},
 			}},
 			SecurityContext: &corev1.PodSecurityContext{
 				RunAsNonRoot:   &runAsNonRoot,
@@ -152,10 +153,10 @@ func (p *KubernetesProvider) Create(ctx context.Context, req CreateRequest) (*In
 					Limits:   corev1.ResourceList{corev1.ResourceCPU: resource.MustParse("1"), corev1.ResourceMemory: resource.MustParse("1Gi")},
 				},
 				Ports:        []corev1.ContainerPort{{Name: "http", ContainerPort: int32(req.Port), Protocol: corev1.ProtocolTCP}},
-				VolumeMounts: []corev1.VolumeMount{{Name: "workspace-data", MountPath: workspaceMountPath}},
+				VolumeMounts: []corev1.VolumeMount{{Name: workspaceVolumeName, MountPath: workspaceMountPath}},
 			}},
 			Volumes: []corev1.Volume{{
-				Name:         "workspace-data",
+				Name:         workspaceVolumeName,
 				VolumeSource: corev1.VolumeSource{PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: req.Name}},
 			}},
 		},
